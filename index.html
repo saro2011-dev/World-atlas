@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World Atlas</title>
+<meta name="claude:search" content="Interactive dark world atlas with a rotating 3D globe and flat map. Click any country for population history, capital, languages, currency, neighbours and provinces. Includes a Kurdistan layer showing its four parts (Bakur, Bashur, Rojhelat, Rojava) at province level.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="app" id="app" data-sheet="peek">
+  <section class="stage globe" id="stage">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div id="gl"></div>
+    <svg id="map" role="img" aria-label="Interactive world map"></svg>
+    <header class="bar">
+      <h1>World Atlas</h1>
+      <button class="lbtn" id="layersBtn" aria-expanded="false">Layers</button>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search country, capital, province" autocomplete="off" aria-label="Search">
+        <ul id="res" hidden></ul>
+      </div>
+      <div class="tgs" id="tgs">
+        <button class="tg on" id="tK" aria-pressed="true"><i></i>Kurdistan</button>
+        <button class="tg on" id="tP" aria-pressed="true"><i></i>Provinces</button>
+        <button class="tg on" id="tC" aria-pressed="true"><i></i>Cities</button>
+        <button class="tg on" id="tG" aria-pressed="true"><i></i>Grid</button>
+        <button class="tg on" id="tN" aria-pressed="true"><i></i>Night</button>
+        <div class="perf"><span>Performance</span><div class="seg" id="perf"><button data-p="lite" class="on">Lite</button><button data-p="full">Full</button></div></div>
+      </div>
+      <div class="seg" id="view">
+        <button data-v="globe" class="on">Globe</button>
+        <button data-v="flat">Flat</button>
+      </div>
+    </header>
+    <footer class="dock">
+      <div class="seg" id="colorBy">
+        <button data-m="reg" class="on">Region</button>
+        <button data-m="pop">Population</button>
+        <button data-m="gdp">GDP per person</button>
+        <button data-m="gr">Growth</button>
+        <button data-m="med">Median age</button>
+        <button data-m="fr">Fertility</button>
+        <button data-m="area">Area</button>
+      </div>
+      <div class="time" id="time" hidden>
+        <button id="play" aria-label="Play timeline"><svg viewBox="0 0 24 24" width="16" height="16"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+        <input id="yr" type="range" min="1960" max="2026" value="2026" aria-label="Year">
+        <output id="yo">2026</output>
+      </div>
+      <div id="legend"></div>
+    </footer>
+    <img id="kflag" alt="Flag of Kurdistan" hidden>
+    <div class="zoomctl"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+    <div id="tip" hidden></div>
+  </section>
+  <aside id="side"><button id="grab" aria-label="Expand or collapse panel"><i></i></button><div id="panel" aria-live="polite"></div></aside>
+</main>
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/world50.js"></script>
+<script src="js/prov.js"></script>
+<script src="js/kurd.js"></script>
+<script src="js/cities.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
